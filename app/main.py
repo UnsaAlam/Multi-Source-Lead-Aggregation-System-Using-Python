@@ -51,26 +51,24 @@ def index(request: Request, db: Session = Depends(get_db)):
     from app.api.dashboard import get_stats
     stats = get_stats(db)
     recent = db.query(Lead).filter(Lead.is_duplicate == False).order_by(desc(Lead.created_at)).limit(8).all()
-    return templates.TemplateResponse("dashboard.html", {
-        "request": request,
-        "stats": stats,
+    return templates.TemplateResponse(request, "dashboard.html", {"stats": stats,
         "recent": recent,
     })
 
 @app.get("/leads-page")
 def leads_page(request: Request, db: Session = Depends(get_db)):
     all_leads = db.query(Lead).filter(Lead.is_duplicate == False).order_by(desc(Lead.created_at)).limit(200).all()
-    return templates.TemplateResponse("leads.html", {"request": request, "leads": all_leads})
+    return templates.TemplateResponse(request, "leads.html", {"leads": all_leads})
 
 @app.get("/lead/{lead_id}")
 def lead_detail(lead_id: int, request: Request, db: Session = Depends(get_db)):
     lead = db.query(Lead).filter(Lead.id == lead_id).first()
-    return templates.TemplateResponse("lead_detail.html", {"request": request, "lead": lead})
+    return templates.TemplateResponse(request, "lead_detail.html", {"lead": lead})
 
 @app.get("/routing-page")
 def routing_page(request: Request, db: Session = Depends(get_db)):
     rules = db.query(RoutingRule).order_by(RoutingRule.priority).all()
-    return templates.TemplateResponse("routing_rules.html", {"request": request, "rules": rules})
+    return templates.TemplateResponse(request, "routing_rules.html", {"rules": rules})
 
 @app.post("/trigger-lead")
 def trigger_lead(db: Session = Depends(get_db)):
