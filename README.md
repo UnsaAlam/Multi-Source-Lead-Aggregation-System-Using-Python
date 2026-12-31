@@ -1,6 +1,6 @@
 # Multi-Source Lead Aggregation System Using Python
 
-Collects leads from several sources, removes duplicates, tags them, assigns a team by rule and shows them on a dashboard.
+Python backend system that simulates a real-world lead management and routing pipeline used by marketing and sales teams. The system collects leads from multiple sources such as Facebook Ads, Google Ads, web forms, and email campaigns via secure webhook endpoints, then performs SHA256-based deduplication, automatic tagging, and rule-based lead routing. I built the backend using FastAPI, Flask, SQLAlchemy, and SQLite, with a modular architecture designed for scalability and maintainability. The platform also includes a real-time analytics dashboard built with Jinja2, Tailwind CSS, and Chart.js to track KPIs, lead sources, and trends. It automatically sends email notifications through Gmail SMTP to the assigned team whenever a new lead is accepted. This project demonstrates my experience in API development, webhook integrations, backend automation, database design, and production-style system architecture.
 
 ## Tech Stack
 
