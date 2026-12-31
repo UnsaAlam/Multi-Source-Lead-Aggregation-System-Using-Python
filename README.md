@@ -1,6 +1,17 @@
-# Multi-Source Lead Aggregation and Routing System
+# Multi-Source Lead Aggregation System Using Python
 
 Collects leads from several sources, removes duplicates, tags them, assigns a team by rule and shows them on a dashboard.
+
+## Tech Stack
+
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Backend | Flask, FastAPI, Pydantic |
+| Data | SQLAlchemy ORM |
+| Frontend | Jinja2 templates, Chart.js |
+| Integrations | Webhooks, SMTP email |
+| Deployment | Vercel |
 
 ## Architecture
 
